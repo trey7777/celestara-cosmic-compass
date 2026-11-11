@@ -19,8 +19,7 @@ const norm = (a: number[]) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; ret
 function orientationToAzAlt(alpha: number, beta: number, gamma: number) {
   const [cA, sA, cB, sB, cG, sG] = [Math.cos(alpha * D), Math.sin(alpha * D), Math.cos(beta * D), Math.sin(beta * D), Math.cos(gamma * D), Math.sin(gamma * D)];
   const dx = -(cA * sG + sA * sB * cG), dy = -(sA * sG - cA * sB * cG), dz = -cB * cG;
-  // alpha increases counter-clockwise; east is -x in that frame
-  return { az: (Math.atan2(-dx, dy) / D + 360) % 360, alt: Math.asin(Math.max(-1, Math.min(1, dz))) / D };
+  return { az: (Math.atan2(dx, dy) / D + 360) % 360, alt: Math.asin(Math.max(-1, Math.min(1, dz))) / D };
 }
 
 export function LiveSky() {
