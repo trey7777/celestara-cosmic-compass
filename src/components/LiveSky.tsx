@@ -8,16 +8,17 @@ import { Link } from "@tanstack/react-router";
 
 type Loc = { lat: number; lon: number; acc?: number; source: "GPS" | "Manual" };
 const D = Math.PI / 180;
+type V = [number, number, number];
 const FOV = 60;
 
-function vec(az: number, alt: number) { return [Math.sin(az * D) * Math.cos(alt * D), Math.cos(az * D) * Math.cos(alt * D), Math.sin(alt * D)]; }
-const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross = (a: number[], b: number[]) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-const norm = (a: number[]) => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return a.map((x) => x / l); };
+function vec(az: number, alt: number): V { return [Math.sin(az * D) * Math.cos(alt * D), Math.cos(az * D) * Math.cos(alt * D), Math.sin(alt * D)]; }
+const dot = (a: V, b: V) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a: V, b: V): V => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = (a: V): V => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 
 /** W3C device orientation (alpha relative to north) → pointing direction of the rear camera. */
 function orientationToAzAlt(alpha: number, beta: number, gamma: number) {
-  const [cA, sA, cB, sB, cG, sG] = [Math.cos(alpha * D), Math.sin(alpha * D), Math.cos(beta * D), Math.sin(beta * D), Math.cos(gamma * D), Math.sin(gamma * D)];
+  const [cA, sA, cB, sB, cG, sG]: number[] & [number, number, number, number, number, number] = [Math.cos(alpha * D), Math.sin(alpha * D), Math.cos(beta * D), Math.sin(beta * D), Math.cos(gamma * D), Math.sin(gamma * D)];
   const dx = -(cA * sG + sA * sB * cG), dy = -(sA * sG - cA * sB * cG), dz = -cB * cG;
   return { az: (Math.atan2(dx, dy) / D + 360) % 360, alt: Math.asin(Math.max(-1, Math.min(1, dz))) / D };
 }
@@ -55,10 +56,11 @@ export function LiveSky() {
       let alpha = e.alpha; let abs = e.absolute;
       if (e.webkitCompassHeading != null) { alpha = 360 - e.webkitCompassHeading; abs = true; }
       setView(orientationToAzAlt(alpha, e.beta, e.gamma));
-      setSensor({ on: true, abs: !!abs, acc: e.webkitCompassAccuracy });
+      setSensor({ on: true, abs: !!abs, ...(e.webkitCompassAccuracy != null ? { acc: e.webkitCompassAccuracy } : {}) });
     };
-    if ("ondeviceorientationabsolute" in window) window.addEventListener("deviceorientationabsolute" as any, handler);
-    else window.addEventListener("deviceorientation", handler);
+    const w = window as any;
+    if ("ondeviceorientationabsolute" in w) w.addEventListener("deviceorientationabsolute" as any, handler);
+    else w.addEventListener("deviceorientation", handler as any);
     setSensor((s) => ({ ...s, on: true }));
   };
 
@@ -111,7 +113,7 @@ export function LiveSky() {
     const cyan = col("--primary"), gold = col("--gold"), violet = col("--violet"), silver = col("--silver"), muted = col("--muted-foreground");
     const d = vec(view.az, view.alt); const r = norm(cross(d, [0, 0, 1])); const u = cross(r, d);
     const f = W / 2 / Math.tan((FOV / 2) * D);
-    const proj = (az: number, alt: number) => { const p = vec(az, alt); const z = dot(p, d); if (z <= 0.05) return null; return [W / 2 + (f * dot(p, r)) / z, H / 2 - (f * dot(p, u)) / z]; };
+    const proj = (az: number, alt: number): [number, number] | null => { const p = vec(az, alt); const z = dot(p, d); if (z <= 0.05) return null; return [W / 2 + (f * dot(p, r)) / z, H / 2 - (f * dot(p, u)) / z]; };
     // horizon + ground
     ctx.lineWidth = 1;
     ctx.strokeStyle = gold; ctx.globalAlpha = 0.6; ctx.beginPath(); let started = false;

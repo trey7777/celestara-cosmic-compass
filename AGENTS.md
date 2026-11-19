@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Game state lives in src/lib/game.ts (localStorage store, award() dedupes by key) — swap to Firebase there when keys arrive; keep UI unchanged.
+- Sky positions come only from astronomy-engine + catalogue in src/lib/sky.ts/stars.ts; never fabricate positions.

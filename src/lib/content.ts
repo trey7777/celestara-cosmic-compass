@@ -11,7 +11,8 @@ export function rankFor(xp: number) {
   let i = 0;
   RANKS.forEach((r, k) => { if (xp >= r.xp) i = k; });
   const next = RANKS[i + 1];
-  return { index: i, rank: RANKS[i], next, progress: next ? (xp - RANKS[i].xp) / (next.xp - RANKS[i].xp) : 1 };
+  const rank = RANKS[i]!;
+  return { index: i, rank, next, progress: next ? (xp - rank.xp) / (next.xp - rank.xp) : 1 };
 }
 
 export const SPHERES = [

@@ -5,9 +5,9 @@ export type Character = { name: string; callsign: string; presentation: string; 
 export type Profile = { personality: string[]; interests: string[]; style: string[]; birthDate?: string; birthTime?: string; birthPlace?: string };
 export type LogEntry = { id: string; t: number; type: string; label: string; xp: number; credits: number };
 export type State = {
-  character?: Character; profile?: Profile; xp: number; credits: number; awarded: string[]; log: LogEntry[];
+  character?: Character | undefined; profile?: Profile | undefined; xp: number; credits: number; awarded: string[]; log: LogEntry[];
   spheres: string[]; skills: Record<string, number>; owned: string[]; favourites: string[];
-  notes: { t: number; text: string }[]; publicProfile: boolean; storeLocation: boolean; guild?: string;
+  notes: { t: number; text: string }[]; publicProfile: boolean; storeLocation: boolean; guild?: string | undefined;
 };
 const KEY = "celestara-v1";
 const initial: State = { xp: 0, credits: 50, awarded: [], log: [], spheres: [], skills: {}, owned: [], favourites: [], notes: [], publicProfile: true, storeLocation: false };

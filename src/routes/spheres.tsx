@@ -14,7 +14,7 @@ function Spheres() {
   const g = useGame();
   const [sel, setSel] = useState(Math.min(g.spheres.length, 6));
   const [pick, setPick] = useState<number | null>(null);
-  const s = SPHERES[sel];
+  const s = SPHERES[sel]!;
   const unlocked = g.xp >= s.xp && sel <= g.spheres.length;
   const done = g.spheres.includes(s.id);
   const answer = (i: number) => { setPick(i); if (i === s.correct && !done) { game.set({ spheres: [...g.spheres, s.id] }); game.award(`sphere:${s.id}`, "Sphere", `Passed the trial of ${s.name}`, 120, 40); } };

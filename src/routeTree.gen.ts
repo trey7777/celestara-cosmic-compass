@@ -10,8 +10,11 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as CharacterRouteImport } from './routes/character'
+import { Route as JournalRouteImport } from './routes/journal'
 import { Route as MissionsRouteImport } from './routes/missions'
+import { Route as RankingsRouteImport } from './routes/rankings'
 import { Route as SpheresRouteImport } from './routes/spheres'
 
 const IndexRoute = IndexRouteImport.update({
@@ -19,14 +22,29 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArchiveRoute = ArchiveRouteImport.update({
+  id: '/archive',
+  path: '/archive',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CharacterRoute = CharacterRouteImport.update({
   id: '/character',
   path: '/character',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JournalRoute = JournalRouteImport.update({
+  id: '/journal',
+  path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MissionsRoute = MissionsRouteImport.update({
   id: '/missions',
   path: '/missions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RankingsRoute = RankingsRouteImport.update({
+  id: '/rankings',
+  path: '/rankings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SpheresRoute = SpheresRouteImport.update({
@@ -37,35 +55,69 @@ const SpheresRoute = SpheresRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/archive': typeof ArchiveRoute
   '/character': typeof CharacterRoute
+  '/journal': typeof JournalRoute
   '/missions': typeof MissionsRoute
+  '/rankings': typeof RankingsRoute
   '/spheres': typeof SpheresRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/archive': typeof ArchiveRoute
   '/character': typeof CharacterRoute
+  '/journal': typeof JournalRoute
   '/missions': typeof MissionsRoute
+  '/rankings': typeof RankingsRoute
   '/spheres': typeof SpheresRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/archive': typeof ArchiveRoute
   '/character': typeof CharacterRoute
+  '/journal': typeof JournalRoute
   '/missions': typeof MissionsRoute
+  '/rankings': typeof RankingsRoute
   '/spheres': typeof SpheresRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/character' | '/missions' | '/spheres'
+  fullPaths:
+    | '/'
+    | '/archive'
+    | '/character'
+    | '/journal'
+    | '/missions'
+    | '/rankings'
+    | '/spheres'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/character' | '/missions' | '/spheres'
-  id: '__root__' | '/' | '/character' | '/missions' | '/spheres'
+  to:
+    | '/'
+    | '/archive'
+    | '/character'
+    | '/journal'
+    | '/missions'
+    | '/rankings'
+    | '/spheres'
+  id:
+    | '__root__'
+    | '/'
+    | '/archive'
+    | '/character'
+    | '/journal'
+    | '/missions'
+    | '/rankings'
+    | '/spheres'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArchiveRoute: typeof ArchiveRoute
   CharacterRoute: typeof CharacterRoute
+  JournalRoute: typeof JournalRoute
   MissionsRoute: typeof MissionsRoute
+  RankingsRoute: typeof RankingsRoute
   SpheresRoute: typeof SpheresRoute
 }
 
@@ -78,6 +130,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/archive': {
+      id: '/archive'
+      path: '/archive'
+      fullPath: '/archive'
+      preLoaderRoute: typeof ArchiveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/character': {
       id: '/character'
       path: '/character'
@@ -85,11 +144,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CharacterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/journal': {
+      id: '/journal'
+      path: '/journal'
+      fullPath: '/journal'
+      preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/missions': {
       id: '/missions'
       path: '/missions'
       fullPath: '/missions'
       preLoaderRoute: typeof MissionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rankings': {
+      id: '/rankings'
+      path: '/rankings'
+      fullPath: '/rankings'
+      preLoaderRoute: typeof RankingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/spheres': {
@@ -104,8 +177,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArchiveRoute: ArchiveRoute,
   CharacterRoute: CharacterRoute,
+  JournalRoute: JournalRoute,
   MissionsRoute: MissionsRoute,
+  RankingsRoute: RankingsRoute,
   SpheresRoute: SpheresRoute,
 }
 export const routeTree = rootRouteImport

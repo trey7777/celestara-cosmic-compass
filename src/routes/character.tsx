@@ -22,7 +22,7 @@ const toggle = (a: string[], v: string) => (a.includes(v) ? a.filter((x) => x !=
 
 function Creator() {
   const [step, setStep] = useState(0);
-  const [c, setC] = useState<Character>({ name: "", callsign: "", presentation: "Unspecified", skin: SKINS[1], hair: "Short", body: "Standard", suit: SUITS[0], accent: ACCENTS[0], insignia: INSIGNIA[0] });
+  const [c, setC] = useState<Character>({ name: "", callsign: "", presentation: "Unspecified", skin: SKINS[1]!, hair: "Short", body: "Standard", suit: SUITS[0]!, accent: ACCENTS[0]!, insignia: INSIGNIA[0]! });
   const [p, setP] = useState<Profile>({ personality: [], interests: [], style: [] });
   const finish = () => { game.set({ character: c, profile: p }); game.award("identity", "Identity", "Identity initialised", 50, 25); };
   return (
