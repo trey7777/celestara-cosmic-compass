@@ -11,7 +11,7 @@ export function rankFor(xp: number) {
   let i = 0;
   RANKS.forEach((r, k) => { if (xp >= r.xp) i = k; });
   const next = RANKS[i + 1];
-  const rank = RANKS[i]!;
+  const rank = RANKS[i] ?? { name: "Cadet", xp: 0, glyph: "◇" };
   return { index: i, rank, next, progress: next ? (xp - rank.xp) / (next.xp - rank.xp) : 1 };
 }
 
@@ -54,6 +54,10 @@ export const FRAGMENTS = [
     text: "Thuban, in Draco, was the pole star when the pyramids rose (c. 2600 BCE — a real fact of precession). The Archive marks it as the first lock." },
   { id: "f7", title: "Record VII — Three Endings", unlock: "Complete Sphere VII", kind: "Fiction",
     text: "Return, and teach. Remain, and listen. Go beyond, and become the question. The Archive does not choose for you." },
+  { id: "sphere-venus", title: "Record III — The Harmony", unlock: "Complete Sphere III", kind: "Fiction", text: "Two lights can share a sky without becoming one. The third gate asks you to create harmony without erasing difference. Connection is not sameness." },
+  { id: "sphere-sun", title: "Record IV — The Inner Light", unlock: "Complete Sphere IV", kind: "Fiction", text: "The golden builder offers a name for everything, including you. You accept a name, but not a limit. Identity is the light you carry, not the walls around it." },
+  { id: "sphere-mars", title: "Record V — The Still Machine", unlock: "Complete Sphere V", kind: "Fiction", text: "The machines are silent. Their last command was to win. You cross the battlefield without restarting them. Sometimes courage is refusing the conflict you inherited." },
+  { id: "sphere-jupiter", title: "Record VI — The Open Temple", unlock: "Complete Sphere VI", kind: "Fiction", text: "The temple has no throne. Wisdom is not the height from which you speak, but the space you leave for another voice. The sixth gate opens when certainty makes room for wonder." },
 ];
 
 export const DISCLAIMERS = {

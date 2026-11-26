@@ -22,11 +22,11 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="relative min-h-screen pb-20 md:pb-0 md:pl-20">
       <div className="starfield" />
       <header className="sticky top-0 z-30 flex items-center gap-3 border-b bg-background/80 px-4 py-2 backdrop-blur">
-        <Link to="/" className="font-display text-sm font-bold tracking-[0.3em] text-primary">CELESTARA</Link>
+        <Link to="/" className="flex shrink-0 items-center gap-2 font-display text-xs font-bold text-primary sm:text-sm"><img src="/favicon.svg" alt="" className="h-9 w-9" />CELESTARA</Link>
         <div className="ml-auto flex items-center gap-3">
           <div className="text-right">
-            <div className="label-mono">{g.character?.callsign ?? "Unregistered"} · <span className="text-gold">{r.rank.glyph} {r.rank.name}</span></div>
-            <div className="mt-1 h-1 w-32 overflow-hidden rounded-full bg-muted"><div className="h-full bg-primary glow-cyan transition-all" style={{ width: `${r.progress * 100}%` }} /></div>
+            <div className="label-mono max-w-28 break-words sm:max-w-none">{g.character?.callsign ?? "Unregistered"} · <span className="text-gold">{r.rank.glyph} {r.rank.name}</span></div>
+            <div className="mt-1 h-1 w-24 overflow-hidden rounded-full bg-muted sm:w-32"><div className="h-full bg-primary glow-cyan transition-all" style={{ width: `${r.progress * 100}%` }} /></div>
           </div>
           <div className="font-mono text-xs"><span className="text-primary">{g.xp}</span><span className="text-muted-foreground"> XP</span><br /><span className="text-gold">{g.credits}</span><span className="text-muted-foreground"> SC</span></div>
         </div>

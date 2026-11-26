@@ -31,3 +31,6 @@ use the editor.
 
 - Game state lives in src/lib/game.ts (localStorage store, award() dedupes by key) — swap to Firebase there when keys arrive; keep UI unchanged.
 - Sky positions come only from astronomy-engine + catalogue in src/lib/sky.ts/stars.ts; never fabricate positions.
+- Sphere access and completion checks live in the pure sphere-progress module and are enforced by game.passSphere; the UI cannot accidentally skip gates or duplicate rewards.
+- SphereScene is a lazy, client-only fictional realm renderer, separate from astronomical positioning; its data-scene-ready attribute marks the first rendered frame for verification.
+- Shared branding metadata is generated through the meta helper on each content route using the registered share image; the root holds only sitewide defaults and the matching vector favicon.

@@ -12,6 +12,8 @@ export const Route = createFileRoute("/archive")({ ssr: false, head: () => meta(
 const COND: Record<string, (s: State) => boolean> = {
   f1: (s) => s.awarded.includes("open-sky"), f2: (s) => s.spheres.includes("moon"), f3: (s) => s.xp >= 150,
   f4: (s) => s.spheres.includes("mercury"), f5: (s) => s.xp >= 400, f6: (s) => s.awarded.includes("con:Dra"), f7: (s) => s.spheres.includes("saturn"),
+  "sphere-venus": (s) => s.spheres.includes("venus"), "sphere-sun": (s) => s.spheres.includes("sun"),
+  "sphere-mars": (s) => s.spheres.includes("mars"), "sphere-jupiter": (s) => s.spheres.includes("jupiter"),
 };
 const CONCEPTS = [
   ["The Source", "In-game: unknowable origin, shown as abstract light. Inspired by the 'unknown Father' / Monad in Sethian texts."],
