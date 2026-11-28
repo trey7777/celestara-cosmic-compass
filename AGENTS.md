@@ -29,7 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Game state lives in src/lib/game.ts (localStorage store, award() dedupes by key) — swap to Firebase there when keys arrive; keep UI unchanged.
+- Game state lives in src/lib/game.ts (localStorage store, award() dedupes by key); keep the UI unchanged when account persistence replaces the local store, so existing exploration flows are preserved.
 - Sky positions come only from astronomy-engine + catalogue in src/lib/sky.ts/stars.ts; never fabricate positions.
 - Sphere access and completion checks live in the pure sphere-progress module and are enforced by game.passSphere; the UI cannot accidentally skip gates or duplicate rewards.
 - SphereScene is a lazy, client-only fictional realm renderer, separate from astronomical positioning; its data-scene-ready attribute marks the first rendered frame for verification.
