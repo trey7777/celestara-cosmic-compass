@@ -9,6 +9,7 @@ export type State = {
   character?: Character | undefined; profile?: Profile | undefined; xp: number; credits: number; awarded: string[]; log: LogEntry[];
   spheres: string[]; skills: Record<string, number>; owned: string[]; favourites: string[];
   notes: { t: number; text: string }[]; publicProfile: boolean; storeLocation: boolean; guild?: string | undefined; ending?: Ending;
+  petSeed?: string; petName?: string;
 };
 const KEY = "celestara-v1";
 const initial: State = { xp: 0, credits: 50, awarded: [], log: [], spheres: [], skills: {}, owned: [], favourites: [], notes: [], publicProfile: true, storeLocation: false };
@@ -24,6 +25,19 @@ export function useGame() {
 export const game = {
   get: () => state,
   set,
+  ensurePet() {
+    load();
+    if (!state.character || state.petSeed) return false;
+    set({ petSeed: crypto.randomUUID() });
+    return true;
+  },
+  renamePet(name: string) {
+    load();
+    const trimmed = name.trim().slice(0, 24);
+    if (!state.petSeed || !trimmed) return false;
+    set({ petName: trimmed });
+    return true;
+  },
   /** Award once per unique key — repeats give nothing (anti-farming). Returns true when awarded. */
   award(key: string, type: string, label: string, xp: number, credits = 0) {
     load();

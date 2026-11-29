@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArchiveRouteImport } from './routes/archive'
 import { Route as CharacterRouteImport } from './routes/character'
+import { Route as IntelligenceRouteImport } from './routes/intelligence'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as MissionsRouteImport } from './routes/missions'
 import { Route as RankingsRouteImport } from './routes/rankings'
@@ -30,6 +31,11 @@ const ArchiveRoute = ArchiveRouteImport.update({
 const CharacterRoute = CharacterRouteImport.update({
   id: '/character',
   path: '/character',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntelligenceRoute = IntelligenceRouteImport.update({
+  id: '/intelligence',
+  path: '/intelligence',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JournalRoute = JournalRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/archive': typeof ArchiveRoute
   '/character': typeof CharacterRoute
+  '/intelligence': typeof IntelligenceRoute
   '/journal': typeof JournalRoute
   '/missions': typeof MissionsRoute
   '/rankings': typeof RankingsRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/archive': typeof ArchiveRoute
   '/character': typeof CharacterRoute
+  '/intelligence': typeof IntelligenceRoute
   '/journal': typeof JournalRoute
   '/missions': typeof MissionsRoute
   '/rankings': typeof RankingsRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/archive': typeof ArchiveRoute
   '/character': typeof CharacterRoute
+  '/intelligence': typeof IntelligenceRoute
   '/journal': typeof JournalRoute
   '/missions': typeof MissionsRoute
   '/rankings': typeof RankingsRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/archive'
     | '/character'
+    | '/intelligence'
     | '/journal'
     | '/missions'
     | '/rankings'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/archive'
     | '/character'
+    | '/intelligence'
     | '/journal'
     | '/missions'
     | '/rankings'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/archive'
     | '/character'
+    | '/intelligence'
     | '/journal'
     | '/missions'
     | '/rankings'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ArchiveRoute: typeof ArchiveRoute
   CharacterRoute: typeof CharacterRoute
+  IntelligenceRoute: typeof IntelligenceRoute
   JournalRoute: typeof JournalRoute
   MissionsRoute: typeof MissionsRoute
   RankingsRoute: typeof RankingsRoute
@@ -142,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/character'
       fullPath: '/character'
       preLoaderRoute: typeof CharacterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/intelligence': {
+      id: '/intelligence'
+      path: '/intelligence'
+      fullPath: '/intelligence'
+      preLoaderRoute: typeof IntelligenceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/journal': {
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ArchiveRoute: ArchiveRoute,
   CharacterRoute: CharacterRoute,
+  IntelligenceRoute: IntelligenceRoute,
   JournalRoute: JournalRoute,
   MissionsRoute: MissionsRoute,
   RankingsRoute: RankingsRoute,

@@ -34,3 +34,5 @@ use the editor.
 - Sphere access and completion checks live in the pure sphere-progress module and are enforced by game.passSphere; the UI cannot accidentally skip gates or duplicate rewards.
 - SphereScene is a lazy, client-only fictional realm renderer, separate from astronomical positioning; its data-scene-ready attribute marks the first rendered frame for verification.
 - Shared branding metadata is generated through the meta helper on each content route using the registered share image; the root holds only sitewide defaults and the matching vector favicon.
+- Intelligence currently uses a browser-safe reference resolver and astronomy-engine, not inference; Cloud activation is blocked, so never portray reference answers as AI-generated.
+- Companion identity is a single persisted random seed in game state; pet.ts derives fictional traits and bounded stats from deduplicated exploration progress so edits and reloads cannot reroll or farm a pet.

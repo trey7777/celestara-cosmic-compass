@@ -16,7 +16,7 @@ export const SPECIES = [
 const A = ["Ael", "Vor", "Nyx", "Sol", "Lum", "Kai", "Zeph", "Ori", "Tal", "Ith", "Mir", "Ves"];
 const B = ["ara", "ix", "une", "eth", "io", "wen", "as", "ael", "ora", "en"];
 export const STAT_CAP = 100;
-export const GROWTH = { perDiscovery: 2, perLock: 3, perArchiveRead: 3, perSphere: 8, perActiveDay: 2, xpPerLevel: 100, maxLevel: 60 };
+export const GROWTH = { perDiscovery: 2, perLock: 3, perArchiveRead: 3, perSphere: 8, activitiesPerBond: 5, xpPerLevel: 100, maxLevel: 60 };
 
 /** Deterministic 32-bit hashes (FNV-1a), one per salt, so each trait draws from the same seed independently. */
 function hash(seed: string, salt: string) {
@@ -33,15 +33,16 @@ const stageFor = (level: number) => (level >= 25 ? "Ascendant" : level >= 10 ? "
 
 export function derivePet(seed: string, p: Progress): Pet {
   const sp = SPECIES[hash(seed, "species") % SPECIES.length] ?? SPECIES[0];
-  const star = STARS[hash(seed, "star") % STARS.length]!;
-  const count = (prefix: string) => p.awarded.filter((k) => k.startsWith(prefix)).length;
-  const days = new Set(p.log.map((e) => new Date(e.t).toISOString().slice(0, 10))).size;
+  const star = STARS[hash(seed, "star") % STARS.length];
+  if (!star) throw new Error("A companion needs a catalogued home star");
+  const keys = [...new Set(p.awarded)];
+  const count = (prefix: string) => keys.filter((k) => k.startsWith(prefix)).length;
   const growth: Record<PetStat, number> = {
     Curiosity: GROWTH.perDiscovery * (count("obj:") + count("con:")),
     Focus: GROWTH.perLock * count("lock:"),
     Insight: GROWTH.perArchiveRead * count("read:"),
-    Courage: GROWTH.perSphere * p.spheres.length,
-    Bond: GROWTH.perActiveDay * days,
+    Courage: GROWTH.perSphere * new Set(p.spheres).size,
+    Bond: Math.floor(keys.length / GROWTH.activitiesPerBond),
   };
   const stats = {} as Record<PetStat, number>;
   for (const s of PET_STATS) {
