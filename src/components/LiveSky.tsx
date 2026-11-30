@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Camera, CameraOff, Crosshair, Lock, MapPin, Smartphone } from "lucide-react";
+import { Camera, CameraOff, Crosshair, Lock, MapPin, Smartphone, BrainCircuit } from "lucide-react";
 import { computeSky, angularSep, constellationAt, type SkyObject } from "@/lib/sky";
 import { LINES } from "@/lib/stars";
 import { game, useGame } from "@/lib/game";
 import { SPHERES } from "@/lib/content";
 import { Link } from "@tanstack/react-router";
+import { setSkySession } from "@/lib/sky-session";
+import { Button } from "@/components/ui/button";
 
 type Loc = { lat: number; lon: number; acc?: number; source: "GPS" | "Manual" };
 const D = Math.PI / 180;
@@ -81,6 +83,9 @@ export function LiveSky() {
   const dev = locked ? angularSep(view.az, view.alt, locked.az, locked.alt) : null;
   const align = dev == null ? 0 : Math.max(0, 1 - dev / 30);
   const isLocked = dev != null && dev < 1.5;
+  useEffect(() => {
+    if (loc) setSkySession({ lat: loc.lat, lon: loc.lon, source: loc.source }, locked?.name ?? nearest?.name ?? pointedCon?.name ?? "");
+  }, [loc, locked?.name, nearest?.name, pointedCon?.name]);
 
   // Rewards (each unique once)
   useEffect(() => {
@@ -177,6 +182,7 @@ export function LiveSky() {
       </div>
 
       <div className="absolute right-2 top-2 flex flex-col gap-2">
+        <Button asChild variant="outline" size="icon"><Link to="/intelligence" title="CELESTARA Intelligence" aria-label="Ask about this sky"><BrainCircuit /></Link></Button>
         <button aria-label="Toggle camera" onClick={toggleCam} className="holo p-2">{cam ? <CameraOff className="h-4 w-4" /> : <Camera className="h-4 w-4" />}</button>
         <button aria-label="Use motion sensors" onClick={startSensors} className={`holo p-2 ${sensor.on ? "text-primary" : ""}`}><Smartphone className="h-4 w-4" /></button>
       </div>

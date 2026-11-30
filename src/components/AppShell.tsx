@@ -1,5 +1,5 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Telescope, User, Target, Orbit, ScrollText, BookOpen, Trophy } from "lucide-react";
+import { Telescope, User, Target, Orbit, ScrollText, BookOpen, Trophy, BrainCircuit } from "lucide-react";
 import type { ReactNode } from "react";
 import { useGame } from "@/lib/game";
 import { rankFor } from "@/lib/content";
@@ -12,6 +12,7 @@ const NAV = [
   { to: "/archive", label: "Archive", icon: ScrollText },
   { to: "/journal", label: "Journal", icon: BookOpen },
   { to: "/rankings", label: "Rankings", icon: Trophy },
+  { to: "/intelligence", label: "Intelligence", icon: BrainCircuit },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -36,7 +37,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {NAV.map(({ to, label, icon: Icon }) => {
           const active = to === "/" ? path === "/" : path.startsWith(to);
           return (
-            <Link key={to} to={to} className={`flex flex-1 flex-col items-center gap-1 py-2 text-[9px] uppercase tracking-wider transition-colors md:flex-none ${active ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}>
+            <Link key={to} to={to} aria-label={label} title={label} className={`flex min-w-0 flex-1 flex-col items-center gap-1 py-2 text-[9px] uppercase tracking-wider transition-colors md:flex-none ${active ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}>
               <Icon className="h-5 w-5" strokeWidth={1.4} />
               <span className="hidden sm:block">{label}</span>
             </Link>

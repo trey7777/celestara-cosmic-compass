@@ -9,3 +9,7 @@
 - [ ] Add CELESTARA Intelligence reference answers using calculated astronomy, sourced mythology and explorer progress.
 - [ ] Give each local explorer a persistent unique companion with progress-based stats; verify the central flow.
 - [ ] Enable AI conversation and account-saved companions. Blocked: Cloud activation is still refused for insufficient workspace credits.
+- [ ] Prepare competition setup instructions, open-source license and judge-access checklist; deadline December 4, 2026 at 2:00 pm Pacific.
+- [ ] Verify the public application and create a public GitHub repository if a connected GitHub account permits it; Devpost edits still require the owner.
+- [ ] Add real Kiro-ready root specs, steering and hooks without claiming they were generated or executed by Kiro.
+- [ ] Verify actual Kiro usage. Blocked: no Kiro runtime or actual Kiro work has been demonstrated; prepared files alone do not prove usage.

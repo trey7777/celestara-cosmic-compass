@@ -6,6 +6,10 @@ import { Chip, Panel, Btn } from "@/components/ui-bits";
 import { game, useGame, type Character, type Profile } from "@/lib/game";
 import { RANKS, rankFor, SHOP, SKILLS } from "@/lib/content";
 import { meta } from "@/lib/meta";
+import { usePet } from "@/hooks/usePet";
+import { PetCard } from "@/components/PetCard";
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 
 const AvatarCanvas = lazy(() => import("@/components/Scenes").then((m) => ({ default: m.AvatarCanvas })));
 export const Route = createFileRoute("/character")({ ssr: false, head: () => meta("My Character", "Create your explorer, shape your profile and track your rank."), component: CharacterPage });
@@ -85,6 +89,7 @@ function birthSky(p: Profile) {
 
 function CharacterPage() {
   const g = useGame();
+  const pet = usePet(g);
   if (!g.character || !g.profile) return <Creator />;
   const c = g.character, p = g.profile, r = rankFor(g.xp), bs = birthSky(p);
   const skillXp = (s: string) => g.log.filter((e) => skillOf(e.type) === s).reduce((a, e) => a + e.xp, 0);
@@ -104,6 +109,7 @@ function CharacterPage() {
         </div>
       </div>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
+        {pet && <Panel title="Your companion · CELESTARA fiction" className="md:col-span-2"><div className="max-w-md"><PetCard pet={pet} /><Button asChild variant="outline" className="mt-3"><Link to="/intelligence">Companion & Intelligence</Link></Button></div></Panel>}
         <Panel title="Explorer profile">
           {[p.personality, p.interests, p.style].map((a, i) => <div key={i} className="mb-2 flex flex-wrap gap-1">{a.map((x) => <span key={x} className="rounded-full border px-2 py-0.5 text-xs">{x}</span>)}</div>)}
           <Btn variant="ghost" onClick={() => game.set({ character: undefined })}>Edit identity</Btn>

@@ -19,7 +19,7 @@ const CATALOGUE = { name: 'Yale Bright Star Catalogue · J2000', url: 'https://c
 const IAU = { name: 'IAU · constellation boundaries', url: 'https://www.iau.org/public/themes/constellations/' };
 const HYGINUS = { name: 'Hyginus · Astronomica (ancient myth)', url: 'https://www.theoi.com/Text/HyginusAstronomica.html' };
 const ARATUS = { name: 'Aratus · Phaenomena (ancient sky)', url: 'https://www.theoi.com/Text/AratusPhaenomena.html' };
-const GNOSTIC = { name: 'Apocryphon of John · translated ancient text', url: 'http://www.gnosis.org/naghamm/apocjn.html' };
+const GNOSTIC = { name: 'Apocryphon of John · translated ancient text', url: 'https://www.gnosis.org/naghamm/apocjn.html' };
 const ORIGEN = { name: 'Origen · Contra Celsum VI', url: 'https://www.newadvent.org/fathers/04166.htm' };
 const NASA = { name: 'NASA · solar system facts', url: 'https://science.nasa.gov/solar-system/' };
 const NAMES = [...STARS.map(s => s.name), ...DEEP_SKY.map(s => s.name), 'Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune'];
@@ -39,6 +39,10 @@ export function resolveTopic(question: string, about: string): string {
   for (const [key, value] of Object.entries(aliases)) if (mentions(question, key)) return value;
   return about;
 }
+export function getReferenceSky(date: Date, observer: Observer | null): SkyObject[] {
+  if (!observer || !Number.isFinite(observer.lat) || !Number.isFinite(observer.lon) || Math.abs(observer.lat) > 90 || Math.abs(observer.lon) > 180) return [];
+  return computeSky(date, observer.lat, observer.lon);
+}
 function astroLine(o: SkyObject, sky: SkyObject[]) {
   const sun = sky.find(s => s.id === 'Sun');
   const caution = o.alt > 0 ? ` ${sun ? lightLevel(sun.alt) : 'Light conditions unknown'}. Above the horizon does not guarantee visibility: weather, terrain and light pollution are not measured.` : '';
@@ -51,7 +55,7 @@ export function referenceAnswer(question: string, c: Context): Answer {
   const add = (label: Section['label'], text: string) => sections.push({ label, text });
   const q = normalize(question);
   const topic = resolveTopic(question, c.about);
-  const sky = c.observer ? computeSky(c.date, c.observer.lat, c.observer.lon) : [];
+  const sky = getReferenceSky(c.date, c.observer);
   const object = sky.find(o => o.name === topic);
   const star = STARS.find(o => o.name === topic);
   const deep = DEEP_SKY.find(o => o.name === topic);

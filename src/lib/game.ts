@@ -63,5 +63,5 @@ export const game = {
     set({ ending });
     return true;
   },
-  reset() { set(initial); },
+  reset() { state = initial; set({}); },
 };
