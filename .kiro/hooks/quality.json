@@ -1,0 +1,20 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "test-rules-on-save",
+      "trigger": "PostFileSave",
+      "matcher": "src/lib/.*\\.ts$",
+      "action": { "type": "command", "command": "bunx vitest run --maxWorkers=2" }
+    },
+    {
+      "name": "keep-fact-and-fiction-apart",
+      "trigger": "PostFileSave",
+      "matcher": "src/lib/(mythology|intelligence|sphere-lore|content)\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "Review the saved file. Every statement must be clearly astronomy, sourced history and myth, or CELESTARA fiction. Flag any invented story presented as history, any astrology presented as science, and any position that is not calculated."
+      }
+    }
+  ]
+}
