@@ -29,6 +29,6 @@ It syncs from Lovable and contains the source, `LICENSE` (MIT), `README.md` and 
 - [ ] Public GitHub repository URL entered in Devpost.
 - [x] Standard open-source `LICENSE` added to source (MIT).
 - [x] Setup, dependency, asset and feature-limit instructions added to source.
-- [ ] GitHub displays the license at the repository top/About area.
+- [x] Repository is public; MIT `LICENSE` is at the root.
 - [x] Root `.kiro` folder committed and not ignored.
 - [ ] Devpost changes saved by the deadline; this conversation is not a submission.

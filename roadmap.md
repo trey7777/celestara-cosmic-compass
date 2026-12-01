@@ -10,5 +10,6 @@
 - [x] Give each local explorer a persistent unique companion with progress-based stats; verify the central flow.
 - [ ] Enable AI conversation and account-saved companions. Blocked: Cloud activation is still refused for insufficient workspace credits.
 - [x] Prepare competition setup instructions, open-source license and judge-access checklist; deadline December 4, 2026 at 2:00 pm Pacific.
-- [ ] Make the GitHub repository public and confirm the license shows; then the owner enters both links in Devpost and publishes the latest app.
+- [x] GitHub repository made public with description and app link.
+- [ ] Owner: publish the latest app and enter the app and GitHub links in the Devpost form before December 4, 2026 2:00 pm Pacific.
 - [x] Add real Kiro-ready root specs, steering and hooks without claiming they were generated or executed by Kiro.
