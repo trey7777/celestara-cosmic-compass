@@ -6,10 +6,9 @@
 - [ ] Reuse the connectors the Unscripted project uses. Pending: verify and link matching services after account setup can proceed.
 - [ ] Test sign-in, dashboard and saving end to end. Blocked: real accounts and persistence are not available yet; competition readiness is not verified.
 - [ ] Import any requested Unscripted user records. Blocked: user must export a CSV from Unscripted and upload it here; code checkout cannot access its private database.
-- [ ] Add CELESTARA Intelligence reference answers using calculated astronomy, sourced mythology and explorer progress.
-- [ ] Give each local explorer a persistent unique companion with progress-based stats; verify the central flow.
+- [x] Add CELESTARA Intelligence reference answers using calculated astronomy, sourced mythology and explorer progress.
+- [x] Give each local explorer a persistent unique companion with progress-based stats; verify the central flow.
 - [ ] Enable AI conversation and account-saved companions. Blocked: Cloud activation is still refused for insufficient workspace credits.
-- [ ] Prepare competition setup instructions, open-source license and judge-access checklist; deadline December 4, 2026 at 2:00 pm Pacific.
-- [ ] Verify the public application and create a public GitHub repository if a connected GitHub account permits it; Devpost edits still require the owner.
-- [ ] Add real Kiro-ready root specs, steering and hooks without claiming they were generated or executed by Kiro.
-- [ ] Verify actual Kiro usage. Blocked: no Kiro runtime or actual Kiro work has been demonstrated; prepared files alone do not prove usage.
+- [x] Prepare competition setup instructions, open-source license and judge-access checklist; deadline December 4, 2026 at 2:00 pm Pacific.
+- [ ] Make the GitHub repository public and confirm the license shows; then the owner enters both links in Devpost and publishes the latest app.
+- [x] Add real Kiro-ready root specs, steering and hooks without claiming they were generated or executed by Kiro.
